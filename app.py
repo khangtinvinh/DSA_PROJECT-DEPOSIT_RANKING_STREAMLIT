@@ -953,7 +953,7 @@ export default function snow({parentElement, data}) {
   let page = data, anchor, left = 0, top = 0, width = 0;
   const step = 4;
   let w, h, limit, maxRadius, flakes, depth, frame, lastTime = 0;
-  let x, y, radius = 16, angle = 0, velocity = 0, active = null;
+  let x, y, radius = 0, angle = 0, velocity = 0, active = null;
   let offset, lastMove, startX, lastTap = 0, lastX = 0;
   let fall = null, sweeping = false, distance = 0;
   const dust = [];
@@ -962,7 +962,7 @@ export default function snow({parentElement, data}) {
   const fastSpeed = 760;
   const hideTrack = hidden => {
     strip.hidden = hidden;
-    ball.hidden = hidden || !!fall || sweeping;
+    ball.hidden = hidden || !radius || !!fall || sweeping;
   };
   const indexAt = px => clamp(Math.round(px / step), 0, depth.length-1);
   const heightAt = px => depth[indexAt(px)];
@@ -1059,6 +1059,15 @@ export default function snow({parentElement, data}) {
     const next = clamp(target,0,width);
     const delta = next-x;
     if (!delta) return;
+    // Chỉ tạo quả cầu khi có chuyển động và có tuyết để gom.
+    if (!radius) {
+      if (heightAt(x)<=2 && heightAt(next)<=2) {
+        x = next;
+        return;
+      }
+      radius = 3;
+      angle = 0;
+    }
     angle += delta/radius;
     // Quét cả quãng đường để kéo nhanh vẫn tạo một vệt liên tục.
     const start = indexAt(Math.min(x,next));
@@ -1128,7 +1137,7 @@ export default function snow({parentElement, data}) {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    if (sweeping) {
+    if (sweeping || !radius) {
       ctx.restore();
       return;
     }
@@ -1205,10 +1214,6 @@ export default function snow({parentElement, data}) {
         angle += fall.side*dt*5;
         if (fall.age >= 0.62) reset();
       }
-      if (visible && !hovering && active===null && Math.abs(velocity)>3) {
-        roll(x+velocity*dt);
-        velocity *= Math.exp(-5*dt);
-      }
       paint(visible);
     }
     frame = requestAnimationFrame(tick);
@@ -1226,9 +1231,8 @@ export default function snow({parentElement, data}) {
   }
 
   function reset() {
-    if (fall) x = width*0.73;
     fall = null;
-    radius = 16;
+    radius = 0;
     velocity = angle = 0;
     paint();
   }
@@ -1243,11 +1247,8 @@ export default function snow({parentElement, data}) {
     if (!hovering) return;
     hovering = false;
     velocity = 0;
-    if (sweeping) {
-      sweeping = false;
-      x = clamp(x,16,width-16);
-      reset();
-    }
+    sweeping = false;
+    if (!fall) reset();
   }
 
   function hover(e) {
@@ -1257,13 +1258,13 @@ export default function snow({parentElement, data}) {
     }
     const px = e.clientX-left;
     const py = e.clientY-top;
-    const onBall = !sweeping && Math.hypot(px-x,py-y)<=radius+2;
+    const onBall = radius > 0 && !sweeping && Math.hypot(px-x,py-y)<=radius+2;
     const overSnow = py>=-24 && py<=2;
     if (!onBall && !overSnow) {
       stopHover();
       return;
     }
-    if (!hoverStart) {
+    if (!hoverStart || (!hovering && e.timeStamp-hoverStart.time>420)) {
       if (px<0 || px>width) return;
       hoverStart = {x:e.clientX, time:e.timeStamp, onBall};
       return;
@@ -1277,12 +1278,12 @@ export default function snow({parentElement, data}) {
       distance = velocity = offset = 0;
       if (!hoverStart.onBall) {
         x = clamp(lastX-left,1,width-1);
-        radius = 9;
+        radius = 0;
       }
     }
     moveSnow(e);
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(stopHover,180);
+    idleTimer = setTimeout(stopHover,420);
     if (px<=0 || px>=width) stopHover();
   }
 
@@ -1302,7 +1303,7 @@ export default function snow({parentElement, data}) {
     startX = lastX = e.clientX;
     if (e.currentTarget===strip) {
       x = clamp(startX-left,1,width-1);
-      radius = 9;
+      radius = 0;
     }
     offset = startX-left-x;
     velocity = distance = 0;
@@ -1320,6 +1321,7 @@ export default function snow({parentElement, data}) {
   });
   function moveSnow(e) {
     const target = clamp(e.clientX-left-offset,0,width);
+    if (!hovering && distance===0 && Math.abs(e.clientX-startX)<3) return;
     const elapsed = Math.max(5,e.timeStamp-lastMove);
     const dx = e.clientX-lastX;
     distance += Math.abs(dx);
@@ -1328,7 +1330,7 @@ export default function snow({parentElement, data}) {
     velocity = 0.48*velocity + 0.52*clamp(speed,-3000,3000);
     if (hovering && sweeping && Math.abs(velocity)<fastSpeed*0.50) {
       sweeping = false;
-      radius = 9;
+      radius = 0;
     }
     if (!sweeping && distance>12 && Math.abs(velocity)>fastSpeed) {
       sweeping = true;
@@ -1352,7 +1354,7 @@ export default function snow({parentElement, data}) {
       x = clamp(x,16,width-16);
       reset();
     }
-    if (reduced.matches || e.timeStamp-lastMove>90 || distance<5) velocity = 0;
+    if (!fall) reset();
     strip.style.cursor = ball.style.cursor = "ew-resize";
   });
   listen(layer,"pointerup",e=>{
@@ -1395,13 +1397,13 @@ export default function snow({parentElement, data}) {
     select(newPage) {
       if (page !== newPage) {
         stopHover();
-        if (width) banks.set(page, {depth, radius, fraction:x/width});
+        if (width) banks.set(page, {depth, fraction:x/width});
         page = newPage;
         anchor = null;
         const saved = banks.get(page);
         width = 0;
         depth = saved?.depth;
-        radius = saved?.radius ?? 16;
+        radius = 0;
         angle = 0;
         fall = null;
         dust.length = 0;
