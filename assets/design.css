@@ -95,10 +95,7 @@ button[kind=primary],button[kind=primaryFormSubmit]{border-radius:24px;padding-i
  .scene.active>:nth-child(2){animation-delay:.09s}
  .scene.active p{animation-delay:.18s}
  .scene.active .actions{animation-delay:.26s}
- .totals i::after{animation:fill-score 1.1s ease-out both}
- @supports(animation-timeline:view()){
-  [class*="st-key-glass_"]{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 25%}
- }
+
 }
 @media(max-width:1060px){
  .st-key-topbar{justify-content:space-between;min-height:66px;padding:0 20px!important;border-radius:26px 26px 8px 8px}
@@ -135,3 +132,57 @@ button[kind=primary],button[kind=primaryFormSubmit]{border-radius:24px;padding-i
 
 @media(max-width:360px){.mast .action{padding:13px 11px}.scene .actions{gap:8px}.mast .jump{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.scene,.st-key-topbar,.st-key-navigation,.mast button{transition:none}}
+
+/* Hiệu ứng nội dung. Tất cả số liệu đều đọc được khi tắt chuyển động. */
+@property --sweep {
+  syntax:"\3c angle\3e ";
+  inherits:false;
+  initial-value:360deg;
+}
+@keyframes draw-ring {from{--sweep:0deg}to{--sweep:360deg}}
+@keyframes underline {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes result-bar {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.totals strong {font-variant-numeric:tabular-nums;position:relative}
+.totals strong[data-counter]{color:transparent}
+.totals strong[data-counter]::after{
+  content:attr(data-counter);position:absolute;inset:0;color:var(--ink);pointer-events:none
+}
+.st-key-topbar.compact::after{
+  background:linear-gradient(90deg,var(--red),#fc6476) left bottom/calc(var(--read,0)*100%) 3px no-repeat,white
+}
+@media(prefers-reduced-motion:no-preference){
+  [class*="st-key-glass_"],[data-testid="stMain"] [data-testid="stForm"],
+  [data-testid="stMetricValue"],[data-testid="stProgress"] [role="progressbar"] {animation:none}
+  .mast:not(.home) h1 {animation:rise .46s ease-out both}
+  .mast:not(.home) p {animation:rise .44s .085s ease-out both}
+  .totals[data-arrived] i::after {animation:fill-score .82s cubic-bezier(.16,1,.3,1) both}
+  .ring[data-arrived] {
+    mask-image:conic-gradient(#000 var(--sweep),transparent 0);
+    animation:draw-ring .85s cubic-bezier(.2,.7,.2,1) both
+  }
+  .short-list[data-arrived] .track span{animation:result-bar .75s .15s ease-out both}
+  .st-key-glass_result [role=progressbar]>div {transition:width .55s ease-out,transform .55s ease-out;animation:result-bar .6s ease-out}
+  [class*="st-key-glass_"],[data-testid="stForm"]{
+    transition:border-color .24s,box-shadow .24s
+  }
+  [data-testid="stForm"]:focus-within,.st-key-glass_filters:focus-within,.st-key-glass_selection:focus-within{
+    border-color:#a8bcd7!important;box-shadow:0 5px 20px #092c5910!important
+  }
+  [role="dialog"]{animation:rise .28s ease-out}
+  [data-testid="stAlert"]{animation:rise .27s ease-out}
+  [data-testid="stTabs"] [role="tab"]{transition:color .2s,background-color .2s}
+  [data-testid="stTabs"] [role="tab"][aria-selected=true]::after{
+    content:"";height:2px;position:absolute;bottom:0;left:0;right:0;
+    background:var(--red);animation:underline .3s ease-out;pointer-events:none
+  }
+  [data-testid="stTabs"] [role="tab"]{position:relative}
+  .legend>div,.short-list td,.legend i{transition:background-color .2s,transform .2s}
+  .legend>div:hover i{transform:scale(1.45)}
+  .legend>div:hover{background-color:#f5f8fc}
+  .short-list tr:hover td:first-child{box-shadow:inset 3px 0 var(--red)}
+  .short-list tr:hover td{background:#eff5fc}
+}
+@media(prefers-reduced-motion:reduce){
+  .totals>div:hover{transform:none}
+  .totals>div,.scene,.mast button,[data-testid="stMain"] button{transition:none}
+}
