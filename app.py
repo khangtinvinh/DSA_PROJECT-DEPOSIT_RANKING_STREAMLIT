@@ -1,4 +1,3 @@
-"""N5 DSA · Ứng dụng Streamlit sử dụng data/bank-full.csv và assets/team.webp."""
 from base64 import b64encode
 import plotly.graph_objects as go
 from heapq import nsmallest
@@ -200,103 +199,6 @@ NAVY_CSS = r"""
 [data-testid="stApp"],.startup {background:#f3f6fb}
 [data-testid="stMainBlockContainer"] {max-width:100%;padding:0 var(--pad) 3rem}
 [data-testid="stHeader"] {display:none}
-.st-key-topbar {
-    --nav-height:78px;
-    background:#0c203e;
-    backdrop-filter:blur(22px) saturate(155%);
-    color:#ffffff;
-    padding:0 var(--pad);
-    margin:0 calc(0px - var(--pad));
-    width:calc(100% + 2 * var(--pad))!important;
-    max-width:none!important;
-    box-sizing:border-box;
-    gap:clamp(12px,1.6vw,28px)!important;
-    border-radius:0;
-    box-shadow:var(--bevel);
-}
-.st-key-topbar .brand {
-    display:flex;
-    align-items:center;
-    gap:11px;
-    white-space:nowrap;
-    font:700 17px/1.2 "Segoe UI",sans-serif;
-    letter-spacing:1.3px;
-    color:#ffffff;
-}
-.brand img {
-    width:44px;
-    height:44px;
-    object-fit:cover;
-    border-radius:50%;
-    border:2px solid white;
-    box-shadow:0 0 0 1px #7c9bc2;
-}
-.st-key-topbar > div:has(.st-key-navigation) {
-    min-width:0!important;
-    overflow-x:auto;
-    overflow-y:hidden;
-    scrollbar-width:none;
-}
-.st-key-topbar > div:has(.st-key-navigation)::-webkit-scrollbar {display:none}
-.st-key-navigation {
-    position:relative;
-    isolation:isolate;
-    display:grid!important;
-    grid-template-columns:NAV_GRID;
-    min-height:var(--nav-height)!important;
-    min-width:790px!important;
-    max-width:970px!important;
-    margin-inline:auto;
-    gap:0!important;
-}
-.st-key-navigation > div {min-width:0!important;width:100%!important;z-index:1}
-
-.st-key-navigation::before {
-    content:"";
-    position:absolute;
-    pointer-events:none;
-    bottom:0;
-    left:calc(var(--start) + 18px);
-    width:calc(var(--span) - 36px);
-    height:3px;
-    background:var(--accent);
-}
-.st-key-navigation a[data-testid] {
-    height:40px!important;
-    justify-content:center!important;
-    padding:0 5px!important;
-    white-space:nowrap;
-    color:#dfebff!important;
-    background:transparent!important;
-    border-radius:10px!important;
-    transition:background-color .16s ease;
-}
-.st-key-navigation a span,.st-key-navigation a p {color:inherit!important}
-.st-key-navigation a p {font-size:14px;line-height:20px}
-.st-key-navigation a [data-testid="stIconMaterial"] {font-size:19px}
-.st-key-navigation a[data-testid]:hover {background-color:#ffffff14!important;color:#ffffff!important}
-.st-key-navigation a:focus-visible {outline:2px solid #9bceff;outline-offset:-4px}
-.st-key-navigation > div:nth-child(ACTIVE_INDEX) a[data-testid] {
-    color:#ffffff!important;
-    background:transparent!important;
-}
-.st-key-navigation > div:nth-child(ACTIVE_INDEX) a [data-testid="stIconMaterial"] {color:#9bceff!important}
-.st-key-snow {
-    white-space:nowrap;
-    border-left:1px solid #ffffff35;
-    padding-left:clamp(12px,1.6vw,24px);
-}
-.st-key-snow p {color:#dfebff!important;font-size:13px}
-.st-key-snow label {margin:0!important}
-@media(max-width:1140px) {
-    .st-key-topbar {--nav-height:50px; padding:10px 3vw 4px; border-radius:0;gap:4px!important;justify-content:space-between}
-    .st-key-topbar > div:has(.st-key-navigation) {order:3;flex:1 0 100%!important;width:100%!important;max-width:100%!important}
-    .st-key-snow {margin-left:auto;border:0}
-    .brand img {width:38px;height:38px}
-    .st-key-navigation {justify-content:start}
-}
-[data-testid="stMain"] .page-head h1 {padding:0 0 4px!important;margin:0!important}
-[data-testid="stElementContainer"]:has(.st-key-snow_scene) {height:0!important;margin:0!important;position:absolute}
 [data-testid="stMain"] h3 { font-size:18px; letter-spacing:-.3px; padding:0 0 .3rem }
 [data-testid="stMetricValue"] { font-weight:650; font-size:32px; font-variant-numeric:tabular-nums }
 [data-testid="stMetricLabel"] { color:#526682 }
@@ -330,63 +232,6 @@ button:is([kind="primary"],[kind="primaryFormSubmit"]):enabled {
 button:is([kind="primary"],[kind="primaryFormSubmit"]):enabled:hover {background:#ac1129}
 .st-key-snow label:has(input:not(:checked)) > div:first-of-type {background:#576e8c!important}
 .st-key-snow label:has(input:checked) > div:first-of-type {background:#ce1330}
-/* Ảnh dùng chung, vùng tối bên trái giữ chữ rõ trên màn hình hẹp. */
-.st-key-topbar {background:white;color:#101d32;box-shadow:none}
-.st-key-topbar .brand {color:#101d32;font-size:20px;letter-spacing:.8px}
-.st-key-navigation a[data-testid],.st-key-snow p {color:#23334b!important}
-.st-key-navigation a p {font-weight:600}
-.st-key-navigation a[data-testid]:hover,
-.st-key-navigation > div:nth-child(ACTIVE_INDEX) a[data-testid],
-.st-key-navigation > div:nth-child(ACTIVE_INDEX) a [data-testid="stIconMaterial"] {color:var(--accent)!important}
-.st-key-snow {border-color:#dfe3ea}
-[class*="st-key-view_"] > div {position:relative}
-.st-key-banner {
-    position:relative;isolation:isolate;overflow:hidden;
-    width:calc(100% + 2 * var(--pad))!important;max-width:none!important;
-    margin:-2rem calc(-1 * var(--pad)) -52px;
-    padding:32px var(--pad) 94px!important;
-    background:#0b1d33;gap:20px!important;
-}
-.st-key-banner::before {
-    content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(90deg,#061426f5,#0c2037cd 33%,#13284028 83%),url("COVER_URL") center 46%/cover;
-}
-.st-key-view_3 [data-testid="stTabs"] [role="tablist"] {background:white;padding-inline:18px;border-radius:8px 8px 0 0}
-.st-key-view_1 .st-key-banner {padding-block:46px 116px!important;margin-bottom:-78px}
-.page-head span {display:flex;align-items:center;gap:12px;color:white;text-transform:uppercase;font-size:12px;font-weight:650;letter-spacing:2px;margin-bottom:12px}
-.page-head span::before {content:"";height:3px;width:36px;background:#ff334a}
-.page-head h1 {font-size:clamp(28px,3vw,44px);color:white;line-height:1.1;letter-spacing:-1px;font-weight:750}
-.st-key-view_1 .page-head h1 {font-size:clamp(40px,4.7vw,74px);letter-spacing:-.035em;line-height:1.04}
-.page-head h1::after {content:".";color:#ff334a}
-.page-head p {color:#edf2f8;font-size:16px;margin:10px 0 0;max-width:650px}
-.st-key-banner a[data-testid] {background:#d31130!important;color:white!important;padding:13px 20px!important;border-radius:5px!important;flex-direction:row-reverse;gap:15px!important}
-.st-key-banner a[data-testid]:hover {background:#b81028!important;transform:translateY(-2px)}
-.st-key-banner a :is(p,span) {color:white!important;font-weight:600}
-@media(prefers-reduced-motion:no-preference) {
-    .st-key-banner::before {animation:pan 14s ease-out both}
-}
-@keyframes pan {to {transform:scale(1.05)}}
-.totals {
-    position:relative;display:grid;grid-template-columns:repeat(4,1fr);
-    background:white;color:#0b2038;border-radius:8px;padding:24px 0;
-    box-shadow:0 8px 24px #13243a12;margin-bottom:6px
-}
-.totals>div {padding:0 3vw;border-left:1px solid #dfe5eb}
-.totals>div:first-child {border:0}
-.totals span {display:flex;align-items:center;gap:9px;font-size:15px;color:#394a62;font-weight:500}
-.totals span::before,.legend i,.pending::before {
-    content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#cf1630
-}
-.totals>div:nth-child(2) span::before {background:#153963}
-.totals>div:nth-child(3) span::before {background:#098479}
-.totals>div:nth-child(4) span::before {background:#df8534}
-@media(max-width:760px) {
-    .st-key-banner::before {background-position:65% center;opacity:.75}
-    .st-key-view_1 .st-key-banner {padding-block:32px 106px!important}
-    .page-head p {font-size:14px}
-    .st-key-topbar {padding-bottom:0}
-}
-.totals strong {display:block;font:600 clamp(34px,3.15vw,50px)/1.1 "Segoe UI",sans-serif;letter-spacing:-1px;margin-top:7px}
 [data-testid="stMain"] .chart-title {font-size:19px;font-weight:650;letter-spacing:-.45px;margin:0;padding:0;line-height:1.35;color:#112945}
 .chart-note {font-size:14px;color:#596e88;margin-top:3px}
 .breakdown {height:196px;display:flex;align-items:center;gap:7%;justify-content:space-around}
@@ -590,18 +435,45 @@ def download(frame, label, filename):
     st.download_button(label, csv_bytes(frame), filename, "text/csv", icon=":material/download:")
 
 
-def page_header(title, subtitle, *, overview=False):
+def page_header(title, subtitle):
     from html import escape
+    st.html(f'<div class="mast"><h1>{escape(title)}</h1><p>{escape(subtitle)}</p></div>')
 
-    heading = escape(title)
-    if overview:
-        heading = heading.replace("Chiến dịch ", "Chiến dịch<br>")
-    with st.container(key="banner"):
-        st.html(f'<div class="page-head"><span>{escape(st.session_state.origin)}</span>'
-                f'<h1>{heading}</h1><p>{escape(subtitle)}</p></div>')
-        if overview:
-            st.page_link(pages[3], label="Xem danh sách ưu tiên",
-                         icon=":material/arrow_forward:", width="content")
+
+def campaign_banner(available):
+    # Số thứ tự trang đích theo danh sách pages, tính từ 0.
+    slides = [
+        ("Tiền gửi kỳ hạn", "Ưu tiên đúng<br>khách hàng",
+         f"Còn {available:,} hồ sơ chưa liên hệ. Xem khách hàng có xác suất đăng ký tiền gửi kỳ hạn cao nhất.",
+         "Xem danh sách", 3),
+        ("Hồi quy logistic", "Chấm điểm<br>từng hồ sơ",
+         "Nhập 5 thông tin của khách hàng để ước tính xác suất đăng ký và so sánh với mức trung bình.",
+         "Chấm điểm", 2),
+        ("Quản lý hồ sơ", "Theo dõi từng<br>lần liên hệ",
+         "Tra cứu mã khách hàng, cập nhật trạng thái sau cuộc gọi và lưu danh sách mới vào CSV.",
+         "Mở hồ sơ", 1),
+    ]
+    panels = []
+    for index, (label, title, description, action, target) in enumerate(slides):
+        active = "active" if index == 0 else ""
+        panels.append(f"""
+            <div class="scene photo{index} {active}">
+              <div class="kicker">{label}</div><h1>{title}</h1>
+              <p>{description}</p>
+              <div class="actions">
+                <button class="action" data-page="{target}">{action} →</button>
+                <button class="jump"><i>↓</i> Thống kê</button>
+              </div>
+            </div>""")
+    dots = "".join(f'<button data-slide="{i}" aria-label="{item[0]}"></button>'
+                   for i, item in enumerate(slides))
+    st.html(f"""
+        <section class="mast home" aria-label="Chiến dịch tiền gửi kỳ hạn">
+            {''.join(panels)}
+            <button class="arrow prev" data-delta="-1" aria-label="Trang trước">←</button>
+            <button class="arrow next" data-delta="1" aria-label="Trang sau">→</button>
+            <div class="dots">{dots}<button class="pause" aria-label="Tạm dừng">Ⅱ</button></div>
+        </section>""")
 
 
 def summary_strip(data):
@@ -609,10 +481,11 @@ def summary_strip(data):
     counts = data.contact_status.value_counts()
     metrics = [("Tổng hồ sơ", len(data))]
     metrics.extend((label, counts.get(key, 0)) for key, label in statuses.items())
-    blocks = "".join(
-        f'<div><span>{label}</span><strong>{count:,}</strong></div>'
-        for label, count in metrics
-    )
+    blocks = ""
+    for (label, count), tone in zip(metrics, ["#db1031", blue, teal, ice]):
+        share = count / max(len(data), 1)
+        blocks += (f'<div><span>{label}</span><strong>{count:,}</strong>'
+                   f'<i style="--portion:{share:.2%};--tone:{tone}"></i></div>')
     st.html(f'<div class="totals">{blocks}</div>')
 
 
@@ -639,7 +512,7 @@ def show_dashboard():
     data = st.session_state.scored
     counts = data.contact_status.value_counts().reindex(list(statuses), fill_value=0)
     available = counts["not_contacted"]
-    page_header("Chiến dịch tiền gửi kỳ hạn", f"{available:,} khách hàng đang chờ liên hệ.", overview=True)
+    campaign_banner(available)
     summary_strip(data)
 
     left, right = st.columns([1.35, 1], gap="medium")
@@ -894,20 +767,22 @@ pages = [
 page = st.navigation(pages, position="hidden")
 # Xác định trang đang mở bằng đường dẫn của Streamlit.
 active_index = next(i for i, item in enumerate(pages, 1) if item.url_path == page.url_path)
+ASSETS = ROOT / "assets"
+
+
 @st.cache_data
-def cover_url():
-    photo = (ROOT / "assets/skyline.webp").read_bytes()
-    return "data:image/webp;base64," + b64encode(photo).decode()
+def asset_url(name, mime="image/webp"):
+    raw = (ASSETS / name).read_bytes()
+    return f"data:{mime};base64," + b64encode(raw).decode()
 
 
-style = NAVY_CSS.replace("COVER_URL", cover_url())
-# Mỗi mục có độ rộng theo độ dài nhãn. Cùng một tỉ lệ cho cột và nền kính.
-nav_sizes = [16, 23, 17, 22, 22]
-start = sum(nav_sizes[:active_index - 1])
-span = nav_sizes[active_index - 1]
-grid = " ".join(f"{size}%" for size in nav_sizes)
-style = style.replace("ACTIVE_INDEX", str(active_index)).replace("NAV_GRID", grid)
-st.html(f"<style>{style} .st-key-navigation {{ --start:{start}%; --span:{span}%; }}</style>")
+style = NAVY_CSS + (ASSETS / "design.css").read_text(encoding="utf-8")
+style = style.replace("ACTIVE_INDEX", str(active_index))
+style = style.replace("FONT_DATA", asset_url("BeVietnamPro.ttf", "font/ttf"))
+style = style.replace("COVER_URL", asset_url("skyline.webp"))
+for index in range(3):
+    style += f'.scene.photo{index} {{ --photo:url("{asset_url(f"slide{index}.webp")}") }}'
+st.html(f"<style>{style}</style>")
 state = st.session_state
 # Hiển thị ngay trước khi nạp thư viện và mô hình lần đầu.
 loader = st.empty()
@@ -934,11 +809,15 @@ finally:
 
 # Điều hướng dùng page_link để giữ kho hồ sơ khi chuyển trang.
 with st.container(key="topbar", horizontal=True, vertical_alignment="center"):
-    st.html(f'<div class="brand"><img src="data:image/webp;base64,{image}" alt="Nhóm 5">N5 DSA</div>', width="content")
-    with st.container(key="navigation", horizontal=True, vertical_alignment="center", gap="small"):
+    from html import escape
+    st.html(f"""<div class="utility"><span>{escape(state.origin)}</span>
+            <span>{len(state.store):,} hồ sơ trong phiên</span></div>
+            <div class="brand"><img src="data:image/webp;base64,{image}" alt="">N5 DSA<b>.</b></div>""", width="content")
+    with st.container(key="navigation", horizontal=True, vertical_alignment="center"):
         for item in pages:
-            st.page_link(item, width="stretch")
+            st.page_link(item, width="content")
     snow_enabled = st.toggle("Tuyết rơi", value=True, key="snow")
+    st.html('<button id="toggle-menu" aria-label="Menu" aria-expanded="false">☰</button>', width="content")
 
 # Chỉ chạy mã hiệu ứng cục bộ. Thao tác kéo diễn ra ngay trong trình duyệt.
 if snow_enabled:
@@ -1481,3 +1360,9 @@ try:
         page.run()
 finally:
     transition.empty()
+
+# Gắn thao tác sau khi Streamlit đã hiển thị nội dung trang.
+navigation = st.components.v2.component(
+    "campaign_navigation", js=(ASSETS / "carousel.js").read_text(encoding="utf-8")
+)
+navigation(key=f"navigation_{active_index}", height=1)
